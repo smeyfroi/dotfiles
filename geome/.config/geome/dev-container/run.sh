@@ -31,7 +31,10 @@ chmod +x /usr/local/bin/tree-sitter
 
 # ruby_lsp starts `ruby-lsp` from PATH, before mason has installed its copy.
 # gem puts executables in the Ruby's own bin, which is not on PATH.
-gem install ruby-lsp --no-document --bindir /usr/local/bin
+# ruby-lsp needs Ruby 3, so it is left out of the ruby 1.8.7 container.
+if ruby -e 'exit(RUBY_VERSION.to_i >= 3)'; then
+  gem install ruby-lsp --no-document --bindir /usr/local/bin
+fi
 
 # The plugins install on the first run of nvim
 cd /root
